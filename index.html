@@ -1,0 +1,893 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>面试数据结构学习平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 面试数据结构学习平台</h1>
+            <p class="subtitle">掌握面试中常见的数据结构，提升编程能力</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="home">首页</button>
+            <button class="tab-btn" data-tab="array">数组</button>
+            <button class="tab-btn" data-tab="linkedlist">链表</button>
+            <button class="tab-btn" data-tab="stack">栈</button>
+            <button class="tab-btn" data-tab="queue">队列</button>
+            <button class="tab-btn" data-tab="tree">树</button>
+            <button class="tab-btn" data-tab="graph">图</button>
+            <button class="tab-btn" data-tab="hash">哈希表</button>
+            <button class="tab-btn" data-tab="heap">堆</button>
+        </nav>
+
+        <main>
+            <!-- 首页 -->
+            <section id="home" class="tab-content active">
+                <div class="welcome-card">
+                    <h2>欢迎学习数据结构！</h2>
+                    <p>数据结构是面试中的核心考点。本平台涵盖以下常见数据结构：</p>
+                    <div class="data-structure-grid">
+                        <div class="ds-card" onclick="switchTab('array')">
+                            <div class="ds-icon">📊</div>
+                            <h3>数组</h3>
+                            <p>连续存储的线性结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('linkedlist')">
+                            <div class="ds-icon">🔗</div>
+                            <h3>链表</h3>
+                            <p>节点链接的线性结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('stack')">
+                            <div class="ds-icon">📚</div>
+                            <h3>栈</h3>
+                            <p>后进先出的线性结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('queue')">
+                            <div class="ds-icon">⏱️</div>
+                            <h3>队列</h3>
+                            <p>先进先出的线性结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('tree')">
+                            <div class="ds-icon">🌳</div>
+                            <h3>树</h3>
+                            <p>层次化的非线性结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('graph')">
+                            <div class="ds-icon">🕸️</div>
+                            <h3>图</h3>
+                            <p>节点和边的网络结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('hash')">
+                            <div class="ds-icon">🗂️</div>
+                            <h3>哈希表</h3>
+                            <p>键值对映射结构</p>
+                        </div>
+                        <div class="ds-card" onclick="switchTab('heap')">
+                            <div class="ds-icon">📈</div>
+                            <h3>堆</h3>
+                            <p>特殊的完全二叉树</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数组 -->
+            <section id="array" class="tab-content">
+                <h2>📊 数组 (Array)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>数组是一种<strong>线性数据结构</strong>，在内存中以<strong>连续</strong>的方式存储相同类型的元素。</p>
+                    <ul>
+                        <li><strong>优点：</strong>支持随机访问，时间复杂度 O(1)</li>
+                        <li><strong>缺点：</strong>插入和删除需要移动元素，时间复杂度 O(n)</li>
+                        <li><strong>应用场景：</strong>需要频繁访问元素的场景</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <div id="array-visual" class="array-visual"></div>
+                        <div class="controls">
+                            <input type="number" id="array-index" placeholder="索引" min="0" max="9">
+                            <input type="text" id="array-value" placeholder="值" maxlength="5">
+                            <button onclick="arrayAccess()">访问元素</button>
+                            <button onclick="arrayInsert()">插入元素</button>
+                            <button onclick="arrayDelete()">删除元素</button>
+                            <button onclick="resetArray()">重置</button>
+                        </div>
+                        <div id="array-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 创建数组
+const arr = [1, 2, 3, 4, 5];
+
+// 访问元素 - O(1)
+console.log(arr[0]); // 1
+
+// 插入元素 - O(n)
+arr.splice(2, 0, 10); // 在索引 2 插入 10
+
+// 删除元素 - O(n)
+arr.splice(2, 1); // 删除索引 2 的元素
+
+// 遍历数组
+for (let i = 0; i < arr.length; i++) {
+    console.log(arr[i]);
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="array-quiz" class="quiz-question"></div>
+                        <button onclick="nextArrayQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 链表 -->
+            <section id="linkedlist" class="tab-content">
+                <h2>🔗 链表 (Linked List)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>链表是一种<strong>线性数据结构</strong>，由一系列节点组成，每个节点包含<strong>数据域</strong>和<strong>指针域</strong>。</p>
+                    <ul>
+                        <li><strong>优点：</strong>插入和删除操作高效，无需移动元素</li>
+                        <li><strong>缺点：</strong>不支持随机访问，只能顺序访问</li>
+                        <li><strong>类型：</strong>单向链表、双向链表、循环链表</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <svg id="linkedlist-visual" width="600" height="150"></svg>
+                        <div class="controls">
+                            <input type="text" id="ll-value" placeholder="节点值" maxlength="5">
+                            <input type="number" id="ll-position" placeholder="位置" min="0">
+                            <button onclick="llInsertHead()">头插</button>
+                            <button onclick="llInsertTail()">尾插</button>
+                            <button onclick="llInsertPos()">指定位置插入</button>
+                            <button onclick="llDelete()">删除节点</button>
+                            <button onclick="resetLinkedList()">重置</button>
+                        </div>
+                        <div id="ll-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 定义节点类
+class ListNode {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
+    }
+}
+
+// 定义链表类
+class LinkedList {
+    constructor() {
+        this.head = null;
+        this.size = 0;
+    }
+
+    // 头插法 - O(1)
+    insertAtHead(val) {
+        const node = new ListNode(val);
+        node.next = this.head;
+        this.head = node;
+        this.size++;
+    }
+
+    // 尾插法 - O(n)
+    insertAtTail(val) {
+        const node = new ListNode(val);
+        if (!this.head) {
+            this.head = node;
+        } else {
+            let current = this.head;
+            while (current.next) {
+                current = current.next;
+            }
+            current.next = node;
+        }
+        this.size++;
+    }
+
+    // 删除节点 - O(n)
+    deleteNode(val) {
+        if (!this.head) return;
+        if (this.head.val === val) {
+            this.head = this.head.next;
+            this.size--;
+            return;
+        }
+        let current = this.head;
+        while (current.next && current.next.val !== val) {
+            current = current.next;
+        }
+        if (current.next) {
+            current.next = current.next.next;
+            this.size--;
+        }
+    }
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="ll-quiz" class="quiz-question"></div>
+                        <button onclick="nextLLQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 栈 -->
+            <section id="stack" class="tab-content">
+                <h2>📚 栈 (Stack)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>栈是一种<strong>后进先出 (LIFO)</strong> 的线性数据结构。只允许在一端（栈顶）进行插入和删除操作。</p>
+                    <ul>
+                        <li><strong>基本操作：</strong>push(入栈), pop(出栈), peek(查看栈顶)</li>
+                        <li><strong>时间复杂度：</strong>所有操作都是 O(1)</li>
+                        <li><strong>应用场景：</strong>函数调用栈、表达式求值、括号匹配、回溯算法</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <div id="stack-visual" class="stack-visual"></div>
+                        <div class="controls">
+                            <input type="text" id="stack-value" placeholder="值" maxlength="5">
+                            <button onclick="stackPush()">入栈 (Push)</button>
+                            <button onclick="stackPop()">出栈 (Pop)</button>
+                            <button onclick="stackPeek()">查看栈顶</button>
+                            <button onclick="resetStack()">重置</button>
+                        </div>
+                        <div id="stack-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 使用数组实现栈
+class Stack {
+    constructor() {
+        this.items = [];
+    }
+
+    // 入栈 - O(1)
+    push(element) {
+        this.items.push(element);
+    }
+
+    // 出栈 - O(1)
+    pop() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.items.pop();
+    }
+
+    // 查看栈顶 - O(1)
+    peek() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.items[this.items.length - 1];
+    }
+
+    // 判断是否为空
+    isEmpty() {
+        return this.items.length === 0;
+    }
+
+    // 获取栈大小
+    size() {
+        return this.items.length;
+    }
+}
+
+// 应用：括号匹配
+function isValidParentheses(s) {
+    const stack = new Stack();
+    const map = { ')': '(', ']': '[', '}': '{' };
+    
+    for (let char of s) {
+        if (char in map) {
+            if (stack.pop() !== map[char]) return false;
+        } else {
+            stack.push(char);
+        }
+    }
+    return stack.isEmpty();
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="stack-quiz" class="quiz-question"></div>
+                        <button onclick="nextStackQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 队列 -->
+            <section id="queue" class="tab-content">
+                <h2>⏱️ 队列 (Queue)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>队列是一种<strong>先进先出 (FIFO)</strong> 的线性数据结构。允许在一端（队尾）插入，在另一端（队头）删除。</p>
+                    <ul>
+                        <li><strong>基本操作：</strong>enqueue(入队), dequeue(出队), front(查看队头)</li>
+                        <li><strong>时间复杂度：</strong>所有操作都是 O(1)</li>
+                        <li><strong>变体：</strong>循环队列、双端队列、优先队列</li>
+                        <li><strong>应用场景：</strong>BFS 遍历、任务调度、消息队列</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <div id="queue-visual" class="queue-visual"></div>
+                        <div class="controls">
+                            <input type="text" id="queue-value" placeholder="值" maxlength="5">
+                            <button onclick="queueEnqueue()">入队 (Enqueue)</button>
+                            <button onclick="queueDequeue()">出队 (Dequeue)</button>
+                            <button onclick="queueFront()">查看队头</button>
+                            <button onclick="resetQueue()">重置</button>
+                        </div>
+                        <div id="queue-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 使用数组实现队列
+class Queue {
+    constructor() {
+        this.items = [];
+    }
+
+    // 入队 - O(1)
+    enqueue(element) {
+        this.items.push(element);
+    }
+
+    // 出队 - O(n) - 数组实现
+    dequeue() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.items.shift();
+    }
+
+    // 查看队头 - O(1)
+    front() {
+        if (this.isEmpty()) {
+            return null;
+        }
+        return this.items[0];
+    }
+
+    // 判断是否为空
+    isEmpty() {
+        return this.items.length === 0;
+    }
+
+    // 获取队列大小
+    size() {
+        return this.items.length;
+    }
+}
+
+// 应用：BFS 遍历
+function bfsTraversal(graph, start) {
+    const queue = new Queue();
+    const visited = new Set();
+    const result = [];
+    
+    queue.enqueue(start);
+    visited.add(start);
+    
+    while (!queue.isEmpty()) {
+        const node = queue.dequeue();
+        result.push(node);
+        
+        for (let neighbor of graph[node]) {
+            if (!visited.has(neighbor)) {
+                visited.add(neighbor);
+                queue.enqueue(neighbor);
+            }
+        }
+    }
+    return result;
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="queue-quiz" class="quiz-question"></div>
+                        <button onclick="nextQueueQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 树 -->
+            <section id="tree" class="tab-content">
+                <h2>🌳 树 (Tree)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>树是一种<strong>层次化的非线性数据结构</strong>，由 n(n≥0) 个节点组成。当 n=0 时称为空树。</p>
+                    <ul>
+                        <li><strong>基本概念：</strong>根节点、叶子节点、子节点、父节点、深度、高度</li>
+                        <li><strong>二叉树：</strong>每个节点最多有两个子节点</li>
+                        <li><strong>二叉搜索树 (BST)：</strong>左子树 < 根节点 < 右子树</li>
+                        <li><strong>遍历方式：</strong>前序、中序、后序、层序</li>
+                        <li><strong>应用场景：</strong>文件系统、DOM 树、数据库索引</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <svg id="tree-visual" width="700" height="300"></svg>
+                        <div class="controls">
+                            <input type="number" id="tree-value" placeholder="节点值" min="1" max="99">
+                            <button onclick="treeInsert()">插入节点</button>
+                            <button onclick="treeSearch()">搜索节点</button>
+                            <button onclick="treeDelete()">删除节点</button>
+                            <button onclick="resetTree()">重置</button>
+                        </div>
+                        <div class="traversal-controls">
+                            <button onclick="treePreorder()">前序遍历</button>
+                            <button onclick="treeInorder()">中序遍历</button>
+                            <button onclick="treePostorder()">后序遍历</button>
+                            <button onclick="treeLevelorder()">层序遍历</button>
+                        </div>
+                        <div id="tree-status" class="status-message"></div>
+                        <div id="tree-traversal-result" class="traversal-result"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 定义树节点类
+class TreeNode {
+    constructor(val) {
+        this.val = val;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+// 二叉搜索树类
+class BST {
+    constructor() {
+        this.root = null;
+    }
+
+    // 插入节点 - O(log n) 平均
+    insert(val) {
+        const newNode = new TreeNode(val);
+        if (!this.root) {
+            this.root = newNode;
+            return;
+        }
+        let current = this.root;
+        while (true) {
+            if (val < current.val) {
+                if (!current.left) {
+                    current.left = newNode;
+                    break;
+                }
+                current = current.left;
+            } else {
+                if (!current.right) {
+                    current.right = newNode;
+                    break;
+                }
+                current = current.right;
+            }
+        }
+    }
+
+    // 搜索节点 - O(log n) 平均
+    search(val) {
+        let current = this.root;
+        while (current) {
+            if (val === current.val) return current;
+            if (val < current.val) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
+        return null;
+    }
+
+    // 中序遍历 - O(n)
+    inorder(node = this.root, result = []) {
+        if (node) {
+            this.inorder(node.left, result);
+            result.push(node.val);
+            this.inorder(node.right, result);
+        }
+        return result;
+    }
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="tree-quiz" class="quiz-question"></div>
+                        <button onclick="nextTreeQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 图 -->
+            <section id="graph" class="tab-content">
+                <h2>🕸️ 图 (Graph)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>图是由<strong>顶点 (Vertex)</strong> 和<strong>边 (Edge)</strong> 组成的非线性数据结构。用于表示对象之间的关系。</p>
+                    <ul>
+                        <li><strong>有向图 vs 无向图</strong></li>
+                        <li><strong>加权图 vs 无权图</strong></li>
+                        <li><strong>表示方法：</strong>邻接矩阵、邻接表</li>
+                        <li><strong>遍历算法：</strong>DFS(深度优先)、BFS(广度优先)</li>
+                        <li><strong>经典算法：</strong>Dijkstra 最短路径、最小生成树、拓扑排序</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <svg id="graph-visual" width="600" height="400"></svg>
+                        <div class="controls">
+                            <input type="text" id="graph-node1" placeholder="节点 1">
+                            <input type="text" id="graph-node2" placeholder="节点 2">
+                            <button onclick="graphAddNode()">添加节点</button>
+                            <button onclick="graphAddEdge()">添加边</button>
+                            <button onclick="graphDFS()">DFS 遍历</button>
+                            <button onclick="graphBFS()">BFS 遍历</button>
+                            <button onclick="resetGraph()">重置</button>
+                        </div>
+                        <div id="graph-status" class="status-message"></div>
+                        <div id="graph-traversal-result" class="traversal-result"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 图的邻接表实现
+class Graph {
+    constructor(isDirected = false) {
+        this.isDirected = isDirected;
+        this.adjList = new Map();
+    }
+
+    // 添加顶点
+    addVertex(vertex) {
+        if (!this.adjList.has(vertex)) {
+            this.adjList.set(vertex, []);
+        }
+    }
+
+    // 添加边
+    addEdge(v1, v2, weight = 1) {
+        this.addVertex(v1);
+        this.addVertex(v2);
+        this.adjList.get(v1).push({ vertex: v2, weight });
+        if (!this.isDirected) {
+            this.adjList.get(v2).push({ vertex: v1, weight });
+        }
+    }
+
+    // DFS 遍历 - O(V + E)
+    dfs(start) {
+        const visited = new Set();
+        const result = [];
+        
+        const dfsHelper = (vertex) => {
+            if (!vertex) return null;
+            visited.add(vertex);
+            result.push(vertex);
+            
+            for (let neighbor of this.adjList.get(vertex) || []) {
+                if (!visited.has(neighbor.vertex)) {
+                    dfsHelper(neighbor.vertex);
+                }
+            }
+        };
+        
+        dfsHelper(start);
+        return result;
+    }
+
+    // BFS 遍历 - O(V + E)
+    bfs(start) {
+        const visited = new Set();
+        const queue = [start];
+        const result = [];
+        
+        visited.add(start);
+        
+        while (queue.length > 0) {
+            const vertex = queue.shift();
+            result.push(vertex);
+            
+            for (let neighbor of this.adjList.get(vertex) || []) {
+                if (!visited.has(neighbor.vertex)) {
+                    visited.add(neighbor.vertex);
+                    queue.push(neighbor.vertex);
+                }
+            }
+        }
+        return result;
+    }
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="graph-quiz" class="quiz-question"></div>
+                        <button onclick="nextGraphQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 哈希表 -->
+            <section id="hash" class="tab-content">
+                <h2>🗂️ 哈希表 (Hash Table)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>哈希表是一种<strong>键值对 (Key-Value)</strong> 存储的数据结构，通过<strong>哈希函数</strong> 将键映射到数组的索引位置。</p>
+                    <ul>
+                        <li><strong>优点：</strong>查找、插入、删除的平均时间复杂度都是 O(1)</li>
+                        <li><strong>冲突解决：</strong>链地址法、开放寻址法</li>
+                        <li><strong>应用场景：</strong>快速查找、去重、缓存、数据库索引</li>
+                        <li><strong>负载因子：</strong>元素数量/桶数量，影响性能</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <div id="hash-visual" class="hash-visual"></div>
+                        <div class="controls">
+                            <input type="text" id="hash-key" placeholder="键" maxlength="10">
+                            <input type="text" id="hash-value" placeholder="值" maxlength="10">
+                            <button onclick="hashPut()">插入 (Put)</button>
+                            <button onclick="hashGet()">查找 (Get)</button>
+                            <button onclick="hashRemove()">删除 (Remove)</button>
+                            <button onclick="resetHash()">重置</button>
+                        </div>
+                        <div id="hash-status" class="status-message"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 哈希表实现（链地址法）
+class HashTable {
+    constructor(size = 16) {
+        this.size = size;
+        this.buckets = new Array(size).fill(null).map(() => []);
+    }
+
+    // 哈希函数
+    hash(key) {
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) {
+            hash += key.charCodeAt(i);
+        }
+        return hash % this.size;
+    }
+
+    // 插入 - 平均 O(1)
+    put(key, value) {
+        const index = this.hash(key);
+        const bucket = this.buckets[index];
+        
+        for (let entry of bucket) {
+            if (entry.key === key) {
+                entry.value = value;
+                return;
+            }
+        }
+        bucket.push({ key, value });
+    }
+
+    // 查找 - 平均 O(1)
+    get(key) {
+        const index = this.hash(key);
+        const bucket = this.buckets[index];
+        
+        for (let entry of bucket) {
+            if (entry.key === key) {
+                return entry.value;
+            }
+        }
+        return undefined;
+    }
+
+    // 删除 - 平均 O(1)
+    remove(key) {
+        const index = this.hash(key);
+        const bucket = this.buckets[index];
+        
+        const idx = bucket.findIndex(entry => entry.key === key);
+        if (idx !== -1) {
+            bucket.splice(idx, 1);
+            return true;
+        }
+        return false;
+    }
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="hash-quiz" class="quiz-question"></div>
+                        <button onclick="nextHashQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 堆 -->
+            <section id="heap" class="tab-content">
+                <h2>📈 堆 (Heap)</h2>
+                <div class="content-section">
+                    <h3>概念讲解</h3>
+                    <p>堆是一种特殊的<strong>完全二叉树</strong>，满足<strong>堆性质</strong>：父节点的值总是大于等于（或小于等于）其子节点的值。</p>
+                    <ul>
+                        <li><strong>最大堆：</strong>父节点 ≥ 子节点，根节点是最大值</li>
+                        <li><strong>最小堆：</strong>父节点 ≤ 子节点，根节点是最小值</li>
+                        <li><strong>数组表示：</strong>对于索引 i，左子节点=2i+1，右子节点=2i+2，父节点=(i-1)/2</li>
+                        <li><strong>应用场景：</strong>优先队列、TopK 问题、堆排序</li>
+                    </ul>
+                </div>
+
+                <div class="content-section">
+                    <h3>可视化演示</h3>
+                    <div class="visualization-container">
+                        <div id="heap-visual" class="heap-visual"></div>
+                        <div class="controls">
+                            <input type="number" id="heap-value" placeholder="值" min="1" max="99">
+                            <button onclick="heapInsert()">插入</button>
+                            <button onclick="heapExtract()">提取最值</button>
+                            <button onclick="resetHeap()">重置</button>
+                        </div>
+                        <div id="heap-status" class="status-message"></div>
+                        <div id="heap-array-repr" class="array-representation"></div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>代码示例 (JavaScript)</h3>
+                    <pre><code class="language-javascript">// 最小堆实现
+class MinHeap {
+    constructor() {
+        this.heap = [];
+    }
+
+    // 获取父节点索引
+    getParentIndex(i) {
+        return Math.floor((i - 1) / 2);
+    }
+
+    // 获取左子节点索引
+    getLeftIndex(i) {
+        return 2 * i + 1;
+    }
+
+    // 获取右子节点索引
+    getRightIndex(i) {
+        return 2 * i + 2;
+    }
+
+    // 交换元素
+    swap(i, j) {
+        [this.heap[i], this.heap[j]] = [this.heap[j], this.heap[i]];
+    }
+
+    // 插入 - O(log n)
+    insert(value) {
+        this.heap.push(value);
+        this.heapifyUp();
+    }
+
+    // 上移调整
+    heapifyUp() {
+        let index = this.heap.length - 1;
+        while (index > 0) {
+            let parentIndex = this.getParentIndex(index);
+            if (this.heap[index] < this.heap[parentIndex]) {
+                this.swap(index, parentIndex);
+                index = parentIndex;
+            } else {
+                break;
+            }
+        }
+    }
+
+    // 提取最小值 - O(log n)
+    extractMin() {
+        if (this.heap.length === 0) return null;
+        if (this.heap.length === 1) return this.heap.pop();
+        
+        const min = this.heap[0];
+        this.heap[0] = this.heap.pop();
+        this.heapifyDown();
+        return min;
+    }
+
+    // 下移调整
+    heapifyDown() {
+        let index = 0;
+        while (this.getLeftIndex(index) < this.heap.length) {
+            let smallest = index;
+            let left = this.getLeftIndex(index);
+            let right = this.getRightIndex(index);
+            
+            if (this.heap[left] < this.heap[smallest]) {
+                smallest = left;
+            }
+            if (right < this.heap.length && this.heap[right] < this.heap[smallest]) {
+                smallest = right;
+            }
+            
+            if (smallest !== index) {
+                this.swap(index, smallest);
+                index = smallest;
+            } else {
+                break;
+            }
+        }
+    }
+
+    // 获取最小值
+    peek() {
+        return this.heap.length > 0 ? this.heap[0] : null;
+    }
+}</code></pre>
+                </div>
+
+                <div class="content-section">
+                    <h3>面试练习题</h3>
+                    <div class="quiz-container">
+                        <div id="heap-quiz" class="quiz-question"></div>
+                        <button onclick="nextHeapQuiz()" class="quiz-btn">下一题</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 面试数据结构学习平台 | 助你顺利通过技术面试</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
